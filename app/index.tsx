@@ -13,7 +13,7 @@ import { ResetButton } from "./components/ResetButton";
 import { useGameViewModel } from "./viewmodels/GameViewModel";
 
 // IMPORTANTE: Cambia esta URL por la URL de tu servidor SignalR
-const HUB_URL = "https://localhost:7136/gamehub";
+const HUB_URL = "https://tresenraya20260211190735.azurewebsites.net/gamehub";
 
 export const GameScreen: React.FC = () => {
   const {

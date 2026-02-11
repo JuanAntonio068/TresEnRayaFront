@@ -28,8 +28,10 @@ export const useGameViewModel = (hubUrl: string) => {
 
   const initializeGame = async () => {
     try {
-      await gameUseCase.initGame();
+      // IMPORTANTE: registrar listeners ANTES de conectar
+      // para no perder el evento PlayerJoined que llega en OnConnectedAsync
       setupEventListeners();
+      await gameUseCase.initGame();
     } catch (error) {
       console.error("Error initializing game:", error);
       setMessage("Error al conectar con el servidor");
@@ -96,25 +98,31 @@ export const useGameViewModel = (hubUrl: string) => {
   };
 
   const convertBoard = (board: any): string[][] => {
-    // El board viene como un objeto con índices
-    // Convertirlo a un array de JavaScript
+    // Con el fix del backend (string[][] en vez de string[,]),
+    // el board llega como un array de arrays directamente
+    if (Array.isArray(board) && board.length === 3) {
+      return board.map((row: any) => {
+        if (Array.isArray(row)) {
+          return row.map((cell: any) => cell || "");
+        }
+        return ["", "", ""];
+      });
+    }
+
+    // Fallback: si por alguna razón llega como objeto con claves "0,1" etc.
     const result: string[][] = [
       ["", "", ""],
       ["", "", ""],
       ["", "", ""]
     ];
 
-    if (Array.isArray(board)) {
-      // Si ya es un array
-      return board;
-    }
-
-    // Si es un objeto de C#
-    for (let i = 0; i < 3; i++) {
-      for (let j = 0; j < 3; j++) {
-        const key = `${i},${j}`;
-        if (board[key] !== undefined) {
-          result[i][j] = board[key] || "";
+    if (board && typeof board === "object") {
+      for (let i = 0; i < 3; i++) {
+        for (let j = 0; j < 3; j++) {
+          const key = `${i},${j}`;
+          if (board[key] !== undefined) {
+            result[i][j] = board[key] || "";
+          }
         }
       }
     }

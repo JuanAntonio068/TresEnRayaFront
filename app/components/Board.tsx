@@ -32,8 +32,10 @@ const styles = StyleSheet.create({
     backgroundColor: "#333",
     padding: 5,
     borderRadius: 10,
+    alignSelf: "center",
   },
   row: {
     flexDirection: "row",
+    justifyContent: "center",
   },
 });

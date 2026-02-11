@@ -18,7 +18,8 @@ const styles = StyleSheet.create({
     backgroundColor: "#FF9800",
     padding: 15,
     borderRadius: 10,
-    marginTop: 20,
+    marginTop: 15,
+    alignSelf: "stretch",
   },
   buttonText: {
     fontSize: 18,

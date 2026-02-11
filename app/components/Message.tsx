@@ -18,7 +18,8 @@ const styles = StyleSheet.create({
     padding: 20,
     backgroundColor: "#4CAF50",
     borderRadius: 10,
-    marginVertical: 20,
+    marginVertical: 10,
+    alignSelf: "stretch",
   },
   text: {
     fontSize: 20,
